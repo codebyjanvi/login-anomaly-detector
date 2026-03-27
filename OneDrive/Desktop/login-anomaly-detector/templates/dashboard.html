@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f9;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    table {
+        width: 80%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        animation: fadeIn 1s ease;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+    }
+
+    th {
+        background: #2a5298;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+
+    tr:hover {
+        background: #ddd;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Login Activity Dashboard</h2>
+
+<table>
+<tr>
+    <th>User</th>
+    <th>IP</th>
+    <th>Time</th>
+    <th>Status</th>
+    <th>Risk</th> <!-- ADD THIS -->
+</tr>
+
+{% for log in logs %}
+<tr>
+    <td>{{ log.username }}</td>
+    <td>{{ log.ip }}</td>
+    <td>{{ log.login_time }}</td>
+    <td>{{ "Success" if log.success else "Failed" }}</td>
+
+    <!-- 🔥 ADD THIS COLUMN -->
+    <td>
+        {% if log.risk == "HIGH RISK" %}
+            <span style="color:red; font-weight:bold;">HIGH</span>
+        {% elif log.risk == "MEDIUM RISK" %}
+            <span style="color:orange; font-weight:bold;">MEDIUM</span>
+        {% else %}
+            <span style="color:green; font-weight:bold;">LOW</span>
+        {% endif %}
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
