@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">Dashboard</div>
+
+<div class="card">
+    <h2>Welcome TTE</h2>
+    <button onclick="window.location.href='/admin'">Admin Panel</button>
+    <button onclick="goScan()">Scan Ticket</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

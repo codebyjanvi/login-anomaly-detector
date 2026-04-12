@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Ticket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<div class="header">Scan Ticket</div>
+
+<div class="card">
+
+    <div id="reader" style="width:250px; margin:auto;"></div>
+
+    <h3>OR Enter Ticket ID</h3>
+    <input type="text" id="ticket">
+
+    <button type="button" onclick="verifyManual()">Verify</button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

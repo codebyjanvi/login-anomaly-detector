@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">Ticket Result</div>
+
+<div class="card">
+    <div id="result"></div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("result"));
+let resultDiv = document.getElementById("result");
+
+if(data.status === "valid"){
+    resultDiv.innerHTML = `
+    <div style="border:2px solid #003366; padding:15px; border-radius:10px;">
+        <h3>🚆 Train Ticket</h3>
+        <b>PNR:</b> ${data.pnr} <br>
+        <b>Name:</b> ${data.name} <br>
+        <b>Train:</b> ${data.train} <br>
+        <b>Route:</b> ${data.source} → ${data.destination} <br>
+        <b>Date:</b> ${data.date} <br>
+        <b>Seat:</b> ${data.seat}
+    </div>
+    `;
+
+} else if(data.status === "fraud"){
+    new Audio("{{ url_for('static', filename='alert.mp3') }}").play();
+
+    resultDiv.innerHTML =
+        "<div style='color:red; font-size:20px;'>🚨 FRAUD DETECTED</div>" +
+        "Fine: ₹" + data.fine;
+
+} else {
+    resultDiv.innerHTML =
+        "<div style='color:red;'>❌ Invalid Ticket</div>" +
+        "Fine: ₹" + data.fine;
+}
+</script>
+
+</body>
+</html>
